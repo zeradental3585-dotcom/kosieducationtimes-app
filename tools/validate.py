@@ -92,6 +92,15 @@ for p in noindex & urls:
 # The mock questions live in window.KET_TEST; rendering them into the page
 # as well is what made three full-length papers substantial enough to index.
 # If the bank changes and the review block does not, the page starts lying.
+# Razorpay and other gateways run automated checks on the policy pages
+# before issuing live keys, so a missing or thin one blocks payments
+# entirely. Cheaper to fail here than to lose days in their review queue.
+_pay = subprocess.run([sys.executable, 'tools/check_payments_ready.py'],
+                      capture_output=True, text=True)
+if _pay.returncode != 0:
+    fails.append(('policy pages', 'payment readiness',
+                  'run tools/check_payments_ready.py'))
+
 _rv = subprocess.run([sys.executable, 'tools/render_review.py', '--check'],
                      capture_output=True, text=True)
 if _rv.returncode != 0:

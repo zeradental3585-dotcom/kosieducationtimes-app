@@ -59,11 +59,11 @@
   <div class="wrap">
     <a href="index.html" class="logo">KosiEducation<span>Times</span></a>
     <nav class="site">
-      <a href="index.html">Guides</a>
-      <a href="naukri/index.html">Naukri</a>
-      <a href="mock/index.html">Mock Test</a>
+      <a href="teach/index.html">Teachers</a>
+      <a href="for-schools.html">For Schools</a>
+      <a href="students.html">Students</a>
       <a href="about.html">About</a>
-      <a href="contact.html" aria-current="page">Contact</a>
+      <a href="contact.html">Contact</a>
     </nav>
   </div>
 </header>
@@ -72,19 +72,44 @@
   <div class="wrap legal">
     <h1>Contact</h1>
     <p>Found an error, have a correction, or want to flag an outdated link? We'd like to hear from you.</p>
-    <p><strong>Email:</strong> <a href="mailto:hello@kosieducationtimes.com">hello@kosieducationtimes.com</a></p>
+    <p><strong>Email:</strong> <a id="ctEmail" href="mailto:hello@zeratech.io">hello@zeratech.io</a></p>
+    <p><strong>WhatsApp:</strong> <a id="ctWa" href="https://wa.me/919835102324" target="_blank" rel="noopener noreferrer">+91 98351 02324</a> &mdash; usually the fastest way to reach us.</p>
+    <p class="note">Schools asking about a vacancy: please include the subject, the classes and the salary band. Teachers: tell us where you are based and what you teach. <strong>We never charge candidates.</strong></p>
     <p style="color:#6b7280; font-size:14px;">(Set up this inbox as an alias or forwarding address once the domain is connected.)</p>
   </div>
 </main>
 
 <footer class="site">
   <div class="wrap">
-    <nav><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a></nav>
+    <nav><a href="about.html">About</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="pricing.html">Pricing</a> &middot; <a href="refunds.html">Refunds</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy Policy</a></nav>
     <p>&copy; 2026 KosiEducationTimes, a property of <a href="https://zeratech.io/" target="_blank" rel="noopener noreferrer">Zera Technologies</a>. All rights reserved.</p>
     <p class="credit">Designed and developed by <a href="https://zeratech.io/" target="_blank" rel="noopener noreferrer">Zera Technologies</a></p>
     <p class="credit">Also from the Kosi region: <a href="https://www.udakishunganj.com/yojana/" target="_blank" rel="noopener">सरकारी योजनाएं आसान हिंदी में — Udakishunganj.com</a></p>
   </div>
 </footer>
 
+
+<script>
+/* Satish runs several sites through one inbox and one WhatsApp number, so the
+   message has to say which site and which page it came from. document.referrer
+   gives us the page they clicked Contact from, with no change needed on any
+   other page. Both prefills are editable by the sender, so this is a help, not
+   a guarantee. */
+(function () {
+  var SITE_LABEL = 'Kosi Education Times (kosieducationtimes.com)';
+  var from = document.referrer || 'Direct visit / typed URL';
+  var email = document.getElementById('ctEmail');
+  if (email) {
+    email.href = 'mailto:hello@zeratech.io'
+      + '?subject=' + encodeURIComponent('Message from ' + SITE_LABEL)
+      + '&body=' + encodeURIComponent('\n\n---\nSite: ' + SITE_LABEL + '\nCame from page: ' + from + '\n');
+  }
+  var wa = document.getElementById('ctWa');
+  if (wa) {
+    wa.href = 'https://wa.me/919835102324?text='
+      + encodeURIComponent('Hello — I am contacting you from ' + SITE_LABEL + '.\nCame from page: ' + from + '\n\n');
+  }
+})();
+</script>
 </body>
 </html>
